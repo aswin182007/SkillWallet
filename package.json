@@ -1,0 +1,17 @@
+{
+  "name": "resolvx-fullstack",
+  "version": "1.0.0",
+  "description": "ResolvX — Full-Stack Complaint Management System (Express + React)",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --prefix-colors cyan,magenta --names \"API,WEB\" \"npm run dev --prefix backend\" \"npm start --prefix frontend\"",
+    "start": "node backend/src/server.js",
+    "build": "npm run build --prefix frontend",
+    "seed": "npm run seed --prefix backend",
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "postinstall": ""
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
