@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "ResolvX — Full-Stack Complaint Management System (Express + React)",
   "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
   "scripts": {
     "dev": "concurrently --kill-others-on-fail --prefix-colors cyan,magenta --names \"API,WEB\" \"npm run dev --prefix backend\" \"npm start --prefix frontend\"",
     "start": "node backend/src/server.js",
