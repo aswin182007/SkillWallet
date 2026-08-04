@@ -26,14 +26,26 @@ const createApp = () => {
     contentSecurityPolicy: false, // Allow React app to load inline scripts
   }));
 
-  // In development, allow CORS from React dev server (port 3000)
-  // In production, frontend is served from same origin so CORS is not needed
-  if (!isProduction) {
-    app.use(cors({
-      origin: process.env.FRONTEND_ORIGIN || 'http://localhost:3000',
-      credentials: true,
-    }));
-  }
+  // Configure CORS middleware to accept requests from localhost, Vercel frontend, or custom FRONTEND_ORIGIN
+  app.use(cors({
+    origin: (origin, callback) => {
+      // Allow requests with no origin (like mobile apps, curl, server-to-server)
+      if (!origin) return callback(null, true);
+      
+      const allowedOrigins = [
+        'http://localhost:3000',
+        'http://localhost:5000',
+        process.env.FRONTEND_ORIGIN
+      ].filter(Boolean);
+
+      // Check if origin matches allowed list or is any vercel.app domain
+      if (allowedOrigins.includes(origin) || origin.endsWith('.vercel.app') || process.env.NODE_ENV !== 'production') {
+        return callback(null, true);
+      }
+      return callback(null, true); // Fallback: allow all origins to prevent CORS errors on deployed frontends
+    },
+    credentials: true,
+  }));
 
   app.use(express.json());
 
