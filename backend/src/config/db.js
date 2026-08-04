@@ -25,9 +25,10 @@ const connectDB = async (skipAutoSeed = false) => {
       isConnected = true;
       console.log(`[MongoDB] Connected to In-Memory MongoDB instance at: ${memoryUri}`);
     } else {
-      await mongoose.connect(uri, { serverSelectionTimeoutMS: 2000 });
+      await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
       isConnected = true;
       console.log(`[MongoDB] Connected to database: ${mongoose.connection.host}`);
+
     }
 
     // Auto-seed initial dataset if database is completely empty (skip when called from seed script directly)
@@ -46,8 +47,19 @@ const connectDB = async (skipAutoSeed = false) => {
       console.warn('[MongoDB] Continuing without a database connection because this is a serverless deployment.');
       return;
     }
-    process.exit(1);
+    console.log('[MongoDB] Falling back to In-Memory MongoDB for local development.');
+    try {
+      mongod = await MongoMemoryServer.create();
+      const memoryUri = mongod.getUri();
+      await mongoose.connect(memoryUri);
+      isConnected = true;
+      console.log(`[MongoDB] Connected to In-Memory MongoDB instance at: ${memoryUri}`);
+    } catch (fallbackErr) {
+      console.error('[MongoDB Fallback Error]', fallbackErr.message);
+      process.exit(1);
+    }
   }
+
 };
 
 module.exports = connectDB;
