@@ -6,7 +6,7 @@ ResolvX is a unified full-stack Complaint Management & Transparency application 
 
 > [!IMPORTANT]
 > - ⚡ **Live Render Backend API:** https://skillwallet-c2x1.onrender.com
-> - ⚡ **Live Frontend Vercel:** https://skill-wallet-two.vercel.app/
+> - ⚡ **Live Frontend Vercel:** https://skill-wallet-1gl1bp2ua-vap2.vercel.app/
 > - 📦 **GitHub Repository:** https://github.com/aswin182007/SkillWallet
 > - 🔑 **Pre-configured Admin Account:**
 >   - **Account Email:** `admin@resolvx.com`
